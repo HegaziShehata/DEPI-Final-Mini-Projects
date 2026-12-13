@@ -1,0 +1,1487 @@
+/* DriveNow — night-road theme: asphalt, silver bodywork, headlight amber */
+:root {
+    --page: #f2f6fa;
+    --surface: #fff;
+    --surface-muted: #e5edf5;
+    --text: #142235;
+    --muted: #5b6b7c;
+    --border: #d3dee9;
+    --primary: #176fc1;
+    --hover: #105a9e;
+    --on-primary: #fff;
+    --accent: #f4b323;
+    --shadow: 0 22px 50px rgba(12, 48, 82, .14);
+    --display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --ease: cubic-bezier(.2, .8, .2, 1)
+}
+
+:root[data-theme="dark"] {
+    --page: #0c1420;
+    --surface: #141f2e;
+    --surface-muted: #1c2a3a;
+    --text: #eef4fa;
+    --muted: #9aabba;
+    --border: #29394c;
+    --primary: #338bd8;
+    --hover: #55a4ec;
+    --on-primary: #fff;
+    --accent: #ffc247;
+    --shadow: 0 22px 50px rgba(0, 0, 0, .45)
+}
+
+body,
+:root {
+    font-family: Manrope, "Segoe UI", Arial, sans-serif
+}
+
+h1,
+h2,
+h3,
+.brand-name,
+.hero-stats strong {
+    font-family: var(--display);
+    font-weight: 700
+}
+
+em {
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 700;
+    color: var(--primary)
+}
+
+.hero-copy h1 em,
+.brands-hero h1 em,
+.footer-message h2 em {
+    color: #ffb41f
+}
+
+.btn {
+    border-radius: 999px;
+    padding: .7rem 1.4rem;
+    font-weight: 700
+}
+
+.btn-primary {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary)
+}
+
+.btn-primary:hover {
+    background: var(--hover);
+    border-color: var(--hover);
+    color: var(--on-primary);
+    box-shadow: 0 8px 24px color-mix(in srgb, var(--primary) 40%, transparent)
+}
+
+.btn-outline-primary {
+    color: var(--primary);
+    border-color: var(--primary)
+}
+
+.btn-outline-primary:hover {
+    background: var(--primary);
+    color: var(--on-primary)
+}
+
+.badge.bg-primary,
+.car-card .badge {
+    background: var(--primary) !important;
+    color: var(--on-primary) !important;
+    border-radius: 999px !important
+}
+
+.form-control,
+.form-select,
+.auth-card input {
+    border-radius: 10px
+}
+
+.auth-card .button-dark,
+.brand-feature>.btn {
+    background: var(--primary) !important;
+    color: var(--on-primary) !important;
+    border-radius: 999px
+}
+
+.field-error {
+    color: #e0503d
+}
+
+/* header + trip progress car */
+.site-header {
+    background: #0c1015;
+    border-bottom: 0;
+    backdrop-filter: blur(10px)
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+    color: #ffb41f !important
+}
+
+.site-header .nav-link.active:after {
+    background: #ffb41f
+}
+
+.site-header .register-link {
+    border-radius: 999px;
+    border-color: #ffb41f;
+    color: #ffb41f !important
+}
+
+.brand-star {
+    border-color: #ffb41f;
+    color: #ffb41f;
+    animation: star-spin 14s linear infinite
+}
+
+.theme-toggle span.active {
+    background: #ffb41f;
+    color: #14110a;
+    box-shadow: none
+}
+
+.trip-progress {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: #1c242d
+}
+
+.trip-progress:before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    width: calc(var(--p, 0)*100%);
+    background: linear-gradient(90deg, transparent, #ffb41f)
+}
+
+.trip-progress span {
+    position: absolute;
+    bottom: 2px;
+    left: calc(var(--p, 0)*(100% - 22px));
+    color: #ffb41f;
+    font-size: 15px;
+    line-height: 1
+}
+
+@keyframes star-spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+/* Blue and amber blend: retain the designer's night-road character */
+.hero-copy h1 em,
+.brands-hero h1 em,
+.footer-message h2 em {
+    color: var(--accent)
+}
+
+.brands-hero {
+    min-height: calc(100vh - 78px);
+    display: flex;
+    align-items: center
+}
+
+.btn,
+.site-header .register-link,
+.footer-book-link {
+    transition: transform .22s var(--ease), box-shadow .22s var(--ease), background-color .22s var(--ease), color .22s var(--ease), border-color .22s var(--ease)
+}
+
+.btn {
+    border-radius: 999px
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(23, 111, 193, .25)
+}
+
+.btn-primary {
+    background: linear-gradient(120deg, #2585d7, #176fc1);
+    border-color: #176fc1;
+    color: #fff
+}
+
+.btn-primary:hover {
+    background: linear-gradient(120deg, #f4b323, #e09c08);
+    border-color: #e09c08;
+    color: #18283a
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+    color: #55a4ec !important
+}
+
+.site-header .nav-link.active:after {
+    background: #f4b323
+}
+
+.site-header .register-link {
+    border-color: #f4b323 !important;
+    color: #ffd16b !important;
+    border-radius: 12px !important
+}
+
+.site-header .register-link:hover {
+    background: #f4b323 !important;
+    color: #142235 !important;
+    border-color: #f4b323 !important;
+    box-shadow: 0 6px 18px #f4b32355
+}
+
+.auth-card .button-dark {
+    min-height: 50px;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    background: linear-gradient(120deg, #2585d7, #176fc1) !important;
+    color: white !important;
+    border: 1px solid #176fc1;
+    box-shadow: 0 5px 16px #176fc133
+}
+
+.auth-card .button-dark:hover {
+    background: linear-gradient(120deg, #f4b323, #e09c08) !important;
+    color: #142235 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px #f4b32355
+}
+
+.auth-card form label {
+    transition: color .2s
+}
+
+.auth-card form label:focus-within {
+    color: var(--primary)
+}
+
+.auth-switch a {
+    transition: color .2s, text-shadow .2s
+}
+
+.auth-switch a:hover {
+    color: #e09c08;
+    text-shadow: 0 0 12px #f4b32366
+}
+
+.car-search-box {
+    position: relative
+}
+
+.car-search-box>i {
+    position: absolute;
+    z-index: 1;
+    left: 17px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--primary)
+}
+
+.car-search-box input {
+    padding-left: 45px;
+    border-radius: 999px;
+    box-shadow: 0 4px 16px rgba(23, 62, 98, .07)
+}
+
+.car-search-box input:focus {
+    box-shadow: 0 0 0 3px #338bd82c, 0 7px 22px #338bd81a
+}
+
+.car-card {
+    border-radius: 16px !important;
+    transition: transform .28s var(--ease), box-shadow .28s var(--ease), border-color .28s var(--ease);
+    border: 1px solid var(--border) !important
+}
+
+.car-card:hover {
+    border-color: #63a9e6 !important;
+    box-shadow: 0 0 0 1px #63a9e6, 0 18px 38px #176fc126 !important
+}
+
+.car-gallery-frame {
+    position: relative;
+    overflow: hidden
+}
+
+.gallery-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border: 1px solid #ffffffb0;
+    border-radius: 50%;
+    background: #ffffffdf;
+    color: #155a95;
+    box-shadow: 0 4px 14px #10243b30;
+    opacity: 0;
+    transition: opacity .2s, transform .2s;
+    cursor: pointer
+}
+
+.car-card:hover .gallery-arrow,
+.gallery-arrow:focus-visible {
+    opacity: 1
+}
+
+.gallery-arrow:hover {
+    transform: translateY(-50%) scale(1.08);
+    background: #f4b323;
+    color: #172638
+}
+
+.gallery-prev {
+    left: 12px
+}
+
+.gallery-next {
+    right: 12px
+}
+
+.gallery-count {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: #10243bd1;
+    color: #fff;
+    font-size: 11px
+}
+
+.car-thumbnail,
+.car-detail-thumbnail {
+    border-radius: 8px
+}
+
+.car-thumbnail.active,
+.car-detail-thumbnail.active {
+    border-color: #f4b323;
+    box-shadow: 0 0 0 2px #f4b32344
+}
+
+.payment-panel,
+.payment-choice,
+.card-entry {
+    border-radius: 12px
+}
+
+.payment-choice:hover {
+    border-color: var(--primary);
+    box-shadow: 0 4px 14px #176fc11a
+}
+
+.site-footer a {
+    transition: color .2s, text-shadow .2s, transform .2s
+}
+
+.site-footer a:hover {
+    color: #ffd16b !important;
+    text-shadow: 0 0 14px #f4b32366
+}
+
+.footer-book-link {
+    border-radius: 999px
+}
+
+.footer-book-link:hover {
+    background: #f4b323;
+    color: #142235 !important;
+    box-shadow: 0 8px 22px #f4b32355
+}
+
+.btn:focus-visible,
+.gallery-arrow:focus-visible,
+.site-header a:focus-visible,
+.site-footer a:focus-visible {
+    outline: 3px solid #f4b323;
+    outline-offset: 3px
+}
+
+@media(max-width:767.98px) {
+    .brands-hero {
+        min-height: calc(100vh - 68px)
+    }
+}
+
+.brands-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #0c1015;
+    color: #f5f8fb;
+    padding: 90px 0 84px
+}
+
+.brands-hero-image {
+    position: absolute;
+    z-index: -2;
+    inset: 0 0 0 22%;
+    background: url("https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=2200&q=90") center 58%/cover no-repeat;
+    opacity: .76
+}
+
+.brands-hero-shade {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: linear-gradient(90deg, #0c1015 0%, #0c1015f2 27%, #0c1015aa 52%, #0c101533 100%), linear-gradient(0deg, #0c101577, transparent 55%)
+}
+
+.brands-hero-copy {
+    position: relative
+}
+
+.brands-hero h1 {
+    font-size: clamp(48px, 7vw, 88px);
+    line-height: .98;
+    letter-spacing: -.035em;
+    margin: 22px 0
+}
+
+.brands-hero h1 em {
+    color: #ffc247
+}
+
+.brands-hero p {
+    max-width: 520px;
+    color: #d3dce5;
+    line-height: 1.8
+}
+
+.division-eq {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px
+}
+
+.eq-car-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 58%;
+    filter: saturate(.88);
+    transition: transform .45s, filter .45s
+}
+
+.division-card:hover .eq-car-image {
+    transform: scale(1.06);
+    filter: saturate(1.08)
+}
+
+.eq-image-mark {
+    position: absolute;
+    left: 14px;
+    bottom: 12px;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border: 1px solid #ffffff70;
+    border-radius: 999px;
+    background: #0c1728c9;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: .12em;
+    line-height: 1;
+    backdrop-filter: blur(7px);
+    box-shadow: 0 4px 14px #06111d66
+}
+
+.eq-image-mark i {
+    display: block;
+    width: 8px;
+    height: 17px;
+    border-left: 2px solid #5bb2ff;
+    border-right: 2px solid #ffc247;
+    transform: skewX(-20deg)
+}
+
+.car-gallery-frame .car-card-main-image {
+    height: 100%
+}
+
+.car-gallery-frame .gallery-arrow {
+    opacity: .78
+}
+
+.car-gallery-frame .gallery-arrow:hover {
+    opacity: 1
+}
+
+@media(max-width:767.98px) {
+    .brands-hero-image {
+        inset: 0;
+        background-position: 58% center;
+        opacity: .55
+    }
+
+    .brands-hero-shade {
+        background: linear-gradient(90deg, #0c1015ed, #0c1015a8), linear-gradient(0deg, #0c1015b8, transparent)
+    }
+
+    .brands-hero {
+        min-height: calc(100vh - 68px)
+    }
+}
+
+/* hero scene */
+.hero-section {
+    background: radial-gradient(120% 90% at 75% 20%, #1c2733 0%, #0c1015 62%)
+}
+
+.hero-shade {
+    background: linear-gradient(90deg, #0c1015 0%, #0c1015e6 30%, #0c101533 62%, transparent 100%)
+}
+
+.hero-copy h1 {
+    font-size: clamp(56px, 8vw, 116px);
+    line-height: .92;
+    letter-spacing: -.01em;
+    text-transform: none
+}
+
+.hero-copy {
+    animation: rise .9s var(--ease) both
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(26px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+.hero-scene {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none
+}
+
+.scene-sun {
+    position: absolute;
+    right: 14%;
+    top: 14%;
+    width: min(34vw, 420px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffb41f55, #ffb41f10 55%, transparent 70%);
+    animation: glow 6s ease-in-out infinite alternate
+}
+
+@keyframes glow {
+    to {
+        transform: scale(1.12);
+        opacity: .7
+    }
+}
+
+.scene-layer {
+    position: absolute;
+    left: 0;
+    bottom: 90px;
+    width: 200%;
+    height: 42%;
+    display: flex
+}
+
+.scene-layer svg {
+    width: 100%;
+    height: 100%
+}
+
+.layer-far {
+    animation: pan 90s linear infinite
+}
+
+.layer-near {
+    bottom: 70px;
+    height: 34%;
+    animation: pan 34s linear infinite
+}
+
+@keyframes pan {
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+.scene-road {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 90px;
+    background: linear-gradient(#10161d, #07090c)
+}
+
+.scene-road i {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 44px;
+    height: 5px;
+    background: repeating-linear-gradient(90deg, #ffb41f 0 56px, transparent 56px 120px);
+    animation: road .55s linear infinite
+}
+
+@keyframes road {
+    to {
+        background-position: -120px 0
+    }
+}
+
+.scene-car {
+    position: absolute;
+    right: 3%;
+    bottom: 30px;
+    width: min(780px, 64vw);
+    animation: drive-in 2.2s var(--ease) both
+}
+
+.car-bob {
+    animation: bob 1.1s ease-in-out infinite alternate
+}
+
+@keyframes bob {
+    to {
+        transform: translateY(-3px)
+    }
+}
+
+@keyframes drive-in {
+    from {
+        transform: translateX(-130vw)
+    }
+
+    to {
+        transform: none
+    }
+}
+
+.wheel-spin {
+    animation: spin .6s linear infinite
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg)
+    }
+}
+
+.beam {
+    animation: flick 3s ease-in-out infinite alternate;
+    transform-origin: left
+}
+
+@keyframes flick {
+    from {
+        opacity: .6
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+.speed-line {
+    position: absolute;
+    height: 2px;
+    right: 100%;
+    width: 110px;
+    background: linear-gradient(90deg, transparent, #ffffff55);
+    animation: streak 1s linear infinite
+}
+
+.speed-line.s1 {
+    top: 44%
+}
+
+.speed-line.s2 {
+    top: 62%;
+    animation-delay: .3s;
+    width: 160px
+}
+
+.speed-line.s3 {
+    top: 78%;
+    animation-delay: .6s
+}
+
+@keyframes streak {
+    from {
+        transform: translateX(-30px);
+        opacity: 0
+    }
+
+    30% {
+        opacity: 1
+    }
+
+    to {
+        transform: translateX(-300px);
+        opacity: 0
+    }
+}
+
+.scroll-cue,
+.hero-caption {
+    display: none
+}
+
+.hero-actions .btn-lg {
+    padding: 15px 28px
+}
+
+/* gauge */
+.hero-stats {
+    align-items: flex-end;
+    gap: 36px
+}
+
+.gauge {
+    position: relative;
+    width: 170px
+}
+
+.gauge svg {
+    width: 100%;
+    display: block;
+    overflow: visible
+}
+
+.gauge-track,
+.gauge-fill {
+    fill: none;
+    stroke-width: 9;
+    stroke-linecap: round
+}
+
+.gauge-track {
+    stroke: #ffffff1f
+}
+
+.gauge-fill {
+    stroke: #ffb41f;
+    stroke-dasharray: 251;
+    transition: stroke-dashoffset .12s linear
+}
+
+.gauge-tick {
+    stroke: #ffffff66;
+    stroke-width: 2
+}
+
+.gauge-needle {
+    transform-origin: 100px 100px;
+    fill: #fff;
+    transition: transform .12s linear
+}
+
+.gauge-hub {
+    fill: #ffb41f
+}
+
+.gauge-read {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    display: grid;
+    justify-items: center;
+    gap: 0
+}
+
+.gauge-read strong {
+    font-size: 34px;
+    line-height: 1;
+    font-style: italic
+}
+
+.gauge-read span {
+    font-size: 10px;
+    color: #b5bdc2;
+    letter-spacing: .08em
+}
+
+/* cards */
+.car-card {
+    border-radius: 18px !important;
+    background: var(--surface) !important
+}
+
+.car-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow) !important;
+    border-color: var(--primary) !important
+}
+
+.car-card-main-image:after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 45%;
+    left: -70%;
+    background: linear-gradient(100deg, transparent, #ffffff40, transparent);
+    transform: skewX(-18deg);
+    transition: left .8s var(--ease)
+}
+
+.car-card:hover .car-card-main-image:after {
+    left: 130%
+}
+
+.car-card .card-title {
+    font-family: var(--display);
+    font-size: 24px;
+    line-height: 1.1
+}
+
+.car-card .text-primary {
+    font-family: var(--display);
+    font-size: 30px
+}
+
+.car-specs {
+    display: flex;
+    gap: 14px;
+    margin: 12px 0;
+    padding: 10px 0;
+    border-block: 1px dashed var(--border);
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.car-specs i {
+    color: var(--primary);
+    margin-right: 6px
+}
+
+.car-year-tag {
+    font-size: 12px;
+    color: var(--muted)
+}
+
+.collection-banner {
+    background: linear-gradient(110deg, #0c1015, #1c2733);
+    border-radius: 22px
+}
+
+.banner-mark {
+    color: #ffb41f14;
+    font-family: var(--display);
+    font-style: italic;
+    font-weight: 700
+}
+
+.brands-hero,
+.footer-banner {
+    background: #0c1015
+}
+
+.brand-feature,
+.type-tile,
+.division-card,
+.payment-panel {
+    border-radius: 16px
+}
+
+.division-card:hover,
+.type-tile:hover {
+    border-color: var(--primary)
+}
+
+.wordmark-amg i,
+.wordmark-eq i {
+    background: #ffb41f;
+    border-color: #ffb41f
+}
+
+.site-footer,
+footer {
+    background: #0c1015 !important
+}
+
+.footer-book-link:hover {
+    background: #ffb41f;
+    color: #14110a !important
+}
+
+/* loader + booking road */
+.wheel-loader {
+    width: 64px;
+    color: var(--primary);
+    animation: spin .9s linear infinite
+}
+
+.booking-road {
+    margin-bottom: 32px
+}
+
+.road-track {
+    position: relative;
+    height: 6px;
+    margin: 18px 20px 0;
+    border-radius: 6px;
+    background: repeating-linear-gradient(90deg, var(--border) 0 14px, transparent 14px 24px)
+}
+
+.road-track>i {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--primary);
+    border-radius: 6px;
+    transition: width .7s var(--ease)
+}
+
+.road-car {
+    position: absolute;
+    top: -17px;
+    transform: translateX(-50%);
+    color: var(--primary);
+    font-size: 24px;
+    transition: left .7s var(--ease)
+}
+
+.road-stops {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 14px
+}
+
+.road-stop {
+    flex: 1;
+    display: grid;
+    justify-items: center;
+    gap: 6px;
+    color: var(--muted)
+}
+
+.road-stop span {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    border: 2px solid var(--border);
+    font-weight: 700;
+    background: var(--surface);
+    transition: .4s
+}
+
+.road-stop.done span {
+    background: var(--primary);
+    border-color: var(--primary);
+    color: var(--on-primary)
+}
+
+.road-stop.current {
+    color: var(--text)
+}
+
+.road-stop.current span {
+    box-shadow: 0 0 0 6px color-mix(in srgb, var(--primary) 25%, transparent)
+}
+
+.card.p-4 {
+    border-radius: 18px
+}
+
+.fa-circle-check {
+    animation: pop .6s var(--ease) both
+}
+
+@keyframes pop {
+    from {
+        transform: scale(.3);
+        opacity: 0
+    }
+}
+
+@media(max-width:767.98px) {
+    .scene-car {
+        width: 118vw;
+        right: -12vw;
+        bottom: 60px;
+        opacity: .5
+    }
+
+    .hero-shade {
+        background: linear-gradient(90deg, #0c1015f0, #0c101599)
+    }
+
+    .gauge {
+        width: 140px
+    }
+
+    .hero-stats {
+        gap: 18px
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    *,
+    *:before,
+    *:after {
+        animation: none !important;
+        transition-duration: .01ms !important
+    }
+
+    .scene-car {
+        transform: none
+    }
+}
+
+/* ===== v2: cinematic photo hero, full-screen login, polished light/dark ===== */
+:root {
+    --page: #f3f1ee;
+    --surface: #fffdfb;
+    --surface-muted: #e9e6e1;
+    --text: #15181c;
+    --muted: #666d73;
+    --border: #ddd8d1;
+    --glass: rgba(255, 253, 251, .72);
+    --veil: linear-gradient(180deg, rgba(243, 241, 238, .2), rgba(243, 241, 238, .86))
+}
+
+:root[data-theme="dark"] {
+    --glass: rgba(14, 19, 25, .66);
+    --veil: linear-gradient(180deg, rgba(7, 10, 14, .35), rgba(7, 10, 14, .9))
+}
+
+.page-enter {
+    animation: page-in .7s var(--ease) both
+}
+
+@keyframes page-in {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+        filter: blur(6px)
+    }
+}
+
+.hero-section {
+    background: #07090c
+}
+
+.hero-image {
+    inset: -4%;
+    opacity: 1;
+    background-position: center 58%;
+    animation: kenburns 26s ease-in-out infinite alternate;
+    translate: calc(var(--mx, 0)*-26px) calc(var(--my, 0)*-16px);
+    transition: translate .5s ease-out;
+    filter: saturate(1.08) contrast(1.05)
+}
+
+@keyframes kenburns {
+    from {
+        scale: 1
+    }
+
+    to {
+        scale: 1.12
+    }
+}
+
+.hero-shade {
+    background: linear-gradient(90deg, #07090c 0%, #07090ce0 28%, #07090c55 62%, #07090c22 100%), linear-gradient(0deg, #07090c 0%, transparent 40%)
+}
+
+.hero-flare {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 78% 62%, #ffcf7a55, transparent 22%), radial-gradient(circle at 92% 58%, #ffcf7a33, transparent 16%);
+    mix-blend-mode: screen;
+    animation: flare 5s ease-in-out infinite alternate;
+    translate: calc(var(--mx, 0)*-40px) 0
+}
+
+@keyframes flare {
+    from {
+        opacity: .35
+    }
+
+    to {
+        opacity: 1
+    }
+}
+
+.hero-section:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 40%, #ffffff22 50%, transparent 60%);
+    transform: translateX(-120%);
+    animation: sheen 7s 2.4s ease-in-out infinite;
+    pointer-events: none
+}
+
+@keyframes sheen {
+    to {
+        transform: translateX(120%)
+    }
+}
+
+.hero-copy h1 {
+    animation: reveal 1.1s .15s var(--ease) both
+}
+
+.hero-copy>p,
+.hero-actions,
+.hero-stats,
+.hero-copy .eyebrow {
+    animation: rise 1s .45s var(--ease) both
+}
+
+.hero-stats {
+    animation-delay: .7s
+}
+
+@keyframes reveal {
+    from {
+        opacity: 0;
+        letter-spacing: .06em;
+        filter: blur(10px)
+    }
+}
+
+.scene-sun,
+.scene-layer,
+.scene-road,
+.scene-car {
+    display: none
+}
+
+.marquee {
+    overflow: hidden;
+    background: var(--surface);
+    border-block: 1px solid var(--border);
+    padding: 16px 0;
+    white-space: nowrap
+}
+
+.marquee>div {
+    display: inline-flex;
+    gap: 46px;
+    animation: marq 60s linear infinite;
+    font-family: var(--display);
+    font-size: 22px;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--muted)
+}
+
+.marquee span:nth-child(3n) {
+    color: var(--primary)
+}
+
+@keyframes marq {
+    to {
+        transform: translateX(-50%)
+    }
+}
+
+.car-card {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+    transition: transform .25s ease-out, box-shadow .3s, border-color .3s;
+    will-change: transform
+}
+
+.car-card:hover {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(-8px)
+}
+
+.row>[class*="col-"] {
+    animation: rise .8s var(--ease) both
+}
+
+.row>[class*="col-"]:nth-child(2) {
+    animation-delay: .08s
+}
+
+.row>[class*="col-"]:nth-child(3) {
+    animation-delay: .16s
+}
+
+.row>[class*="col-"]:nth-child(n+4) {
+    animation-delay: .22s
+}
+
+.collection-banner {
+    border: 1px solid var(--border)
+}
+
+/* login */
+.auth-page {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    place-items: center;
+    position: relative;
+    min-height: 100vh;
+    overflow: hidden;
+    padding: 28px;
+    background: #07090c
+}
+
+.auth-bg {
+    position: absolute;
+    inset: -5%;
+    background: url("https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=2200&q=90") center/cover;
+    animation: kenburns 30s ease-in-out infinite alternate
+}
+
+.auth-bg:after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--veil)
+}
+
+.auth-sweep {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(105deg, transparent 42%, #ffffff1c 50%, transparent 58%);
+    transform: translateX(-120%);
+    animation: sheen 8s 1.5s ease-in-out infinite
+}
+
+.auth-theme {
+    position: absolute;
+    top: 22px;
+    right: 22px;
+    z-index: 3
+}
+
+.auth-card {
+    position: relative;
+    z-index: 2;
+    width: min(100%, 440px);
+    margin: 0;
+    padding: 38px 36px;
+    border: 1px solid color-mix(in srgb, var(--text) 14%, transparent);
+    border-radius: 24px;
+    background: var(--glass);
+    backdrop-filter: blur(22px) saturate(1.3);
+    box-shadow: 0 40px 90px rgba(0, 0, 0, .4);
+    animation: card-in 1s .1s var(--ease) both
+}
+
+@keyframes card-in {
+    from {
+        opacity: 0;
+        transform: translateY(40px) scale(.96);
+        filter: blur(8px)
+    }
+}
+
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: var(--display);
+    font-size: 28px;
+    font-weight: 600
+}
+
+.auth-brand b {
+    font-weight: 700;
+    color: var(--primary)
+}
+
+.auth-brand svg {
+    width: 40px;
+    height: 40px;
+    fill: none;
+    stroke: var(--primary);
+    stroke-width: 2.4;
+    stroke-linecap: round;
+    animation: star-spin 18s linear infinite
+}
+
+.auth-card h1 {
+    font-size: 44px;
+    margin: 22px 0 4px
+}
+
+.auth-card form {
+    gap: 14px
+}
+
+.auth-card input {
+    background: color-mix(in srgb, var(--surface) 80%, transparent);
+    height: 48px;
+    border-radius: 12px;
+    transition: .25s
+}
+
+.auth-card .button-dark {
+    height: 50px;
+    padding: 0 22px;
+    font-weight: 700;
+    transition: transform .2s, box-shadow .3s
+}
+
+.auth-card .button-dark:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px color-mix(in srgb, var(--primary) 45%, transparent)
+}
+
+.auth-card .button-dark i {
+    transition: transform .25s
+}
+
+.auth-card .button-dark:hover i {
+    transform: translateX(5px)
+}
+
+.auth-switch {
+    border-top: 1px solid var(--border);
+    padding-top: 18px
+}
+
+.auth-tagline {
+    position: absolute;
+    z-index: 2;
+    left: clamp(24px, 5vw, 64px);
+    bottom: clamp(24px, 5vw, 56px);
+    max-width: 340px;
+    display: grid;
+    gap: 6px;
+    color: #fff;
+    text-shadow: 0 2px 20px #000a;
+    animation: rise 1.2s .8s var(--ease) both
+}
+
+.auth-tagline strong {
+    font-family: var(--display);
+    font-size: 34px;
+    line-height: 1;
+    font-style: italic
+}
+
+.auth-tagline span {
+    font-size: 13px;
+    color: #e3e7ea
+}
+
+:root:not([data-theme="dark"]) .auth-tagline {
+    color: var(--text);
+    text-shadow: none
+}
+
+:root:not([data-theme="dark"]) .auth-tagline span {
+    color: var(--muted)
+}
+
+@media(max-width:767.98px) {
+    .auth-tagline {
+        display: none
+    }
+
+    .auth-card {
+        padding: 30px 24px
+    }
+}
+
+/* ===== v3 tweaks ===== */
+/* smaller Register button */
+.site-header .register-link {
+    padding: .3rem .95rem !important;
+    font-size: 13px !important;
+    line-height: 1.3;
+    border-radius: 999px !important
+}
+
+/* Brands hero: same car photo as the Home hero */
+.brands-hero-image {
+    z-index: 0;
+    inset: 0;
+    opacity: 1;
+    background-position: center 58%;
+    background-size: cover;
+    animation: kenburns 26s ease-in-out infinite alternate;
+    filter: saturate(1.08) contrast(1.05)
+}
+
+.brands-hero-shade {
+    z-index: 1;
+    background: linear-gradient(90deg, #07090c 0%, #07090ce0 28%, #07090c55 62%, #07090c22 100%), linear-gradient(0deg, #07090c 0%, transparent 40%)
+}
+
+.brands-hero-copy {
+    z-index: 2
+}
+
+/* Home electric banner: wheel photo instead of the EQ text */
+.collection-banner .banner-image {
+    position: absolute;
+    right: 0;
+    top: 0;
+    height: 100%;
+    width: min(52%, 560px);
+    object-fit: cover;
+    object-position: center;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 38%);
+    mask-image: linear-gradient(90deg, transparent 0, #000 38%)
+}
+
+@media(max-width:767.98px) {
+    .collection-banner .banner-image {
+        width: 70%;
+        opacity: .45
+    }
+}
+
+/* Payment form: softer borders, readable text in dark mode */
+.payment-panel,
+.payment-choice,
+.card-entry {
+    border-color: color-mix(in srgb, var(--border) 55%, transparent)
+}
+
+.payment-choice.selected {
+    border-color: var(--primary)
+}
+
+.card-entry .form-control {
+    border-color: color-mix(in srgb, var(--border) 55%, transparent)
+}
+
+.card-entry .form-control:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 .1rem color-mix(in srgb, var(--primary) 25%, transparent)
+}
+
+:root[data-theme="dark"] .card-entry>p,
+:root[data-theme="dark"] .card-entry .form-label,
+:root[data-theme="dark"] .payment-note,
+:root[data-theme="dark"] .card-entry .form-control {
+    color: #eef3f8
+}
+
+:root[data-theme="dark"] .card-entry .form-control::placeholder {
+    color: #eef3f8;
+    opacity: .6
+}
