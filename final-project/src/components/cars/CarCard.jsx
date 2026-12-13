@@ -79,9 +79,9 @@ function CarCard({ car }) {
           </>
         )}
       </div>
-      {images.length > 1 && (
-        <div className="car-thumbnails">
-          {images.map((image, index) => (
+      <div className="car-thumbnails">
+        {images.length > 1 &&
+          images.map((image, index) => (
             <button
               type="button"
               key={image}
@@ -98,8 +98,7 @@ function CarCard({ car }) {
               <img src={image} alt="" />
             </button>
           ))}
-        </div>
-      )}
+      </div>
       <div className="card-body">
         <div className="d-flex justify-content-between">
           <span className="badge bg-primary">{car.category}</span>
@@ -124,7 +123,7 @@ function CarCard({ car }) {
         <h5 className="text-primary fw-bold">
           ${car.price} <small className="text-muted fs-6">/ day</small>
         </h5>
-        <div className="d-flex justify-content-between align-items-center mt-3">
+        <div className="d-flex justify-content-between align-items-center mt-auto pt-3">
           <span className="car-year-tag">{car.year} model</span>
           <Link to={`/cars/${car.id}`} className="btn btn-primary">
             View Details

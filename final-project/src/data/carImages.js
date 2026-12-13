@@ -7,7 +7,6 @@ const words = (value) =>
     .filter(Boolean);
 const imageCache = new Map();
 
-// Current-generation chassis codes (they appear in most Commons file names), used to keep photos modern.
 const generationCodes = (model) => {
   const m = model.toLowerCase();
   if (/maybach/.test(m))
@@ -139,7 +138,6 @@ const OLD_CODE_LIST = [
 ];
 const KNOWN_CODES = new Set([...MODERN_CODES, ...OLD_CODE_LIST]);
 const OLD_CODES = /\b(19\d\d|200\d)\b/;
-// A file whose name carries a chassis code that belongs to another generation/model is dropped.
 const hasForeignCode = (title, codes) =>
   title
     .split(" ")
@@ -147,7 +145,6 @@ const hasForeignCode = (title, codes) =>
 const NOT_A_CAR_PHOTO =
   /\b(interior|engine|motor|dashboard|cockpit|steering|trunk|detail|logo|badge|emblem|headlight|taillight|rear light|chassis|cutaway|cabrio|cabriolet|convertible|roadster|estate|wagon|kombi|touring|t modell)\b/;
 
-// Commons filenames are checked strictly. Unverified results are discarded rather than mislabeled.
 export async function getVerifiedCarImages(car, signal) {
   const cacheKey = `${car.brand}|${car.name}|${car.year}`;
   if (imageCache.has(cacheKey)) return imageCache.get(cacheKey);
@@ -209,7 +206,6 @@ export async function getVerifiedCarImages(car, signal) {
       );
       found = modern.length ? modern : all;
     }
-    // Rare trims (e.g. GLE 580) rarely have their own files: fall back to the same model line and generation.
     if (!found.length && codes.length) {
       const lineTokens = [];
       for (const term of modelTokens) {
@@ -225,7 +221,6 @@ export async function getVerifiedCarImages(car, signal) {
         ).filter(({ title }) => codes.some((code) => title.includes(code)));
       }
     }
-    // Cars that share a model name (e.g. C 300 / C 300 4MATIC) must not end up with the same photos.
     let pool = [...new Map(found.map((item) => [item.url, item])).values()];
     const key = modelTokens.join(" ");
     if (key === "c 300") {
